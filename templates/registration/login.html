@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row pt-5 justify-content-center">
+    <div class="col-md-5">
+        <div class="card shadow-lg border-0 rounded-lg">
+            <div class="card-header bg-white text-center pb-0 border-0 pt-4">
+                <h3 class="fw-bold text-primary">Acceso a Alke Wallet</h3>
+            </div>
+            <div class="card-body p-4">
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <div class="mt-4 mb-0">
+                        <div class="d-grid"><button class="btn btn-primary btn-block fw-bold" type="submit">Ingresar</button></div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Listado de Cuentas</h2>
+    <a href="{% url 'cuenta_create' %}" class="btn btn-success">Registrar Nueva Cuenta</a>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+        <table class="table table-striped table-hover mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>Cliente Asociado</th>
+                    <th>Saldo Actual</th>
+                    <th class="text-center">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in cuentas %}
+                <tr>
+                    <td class="align-middle fw-semibold">{{ c.cliente.nombre }}</td>
+                    <td class="align-middle text-success fw-bold">${{ c.saldo }}</td>
+                    <td class="text-center">
+                        <a href="{% url 'cuenta_update' c.id %}" class="btn btn-sm btn-outline-primary">Editar</a>
+                        <a href="{% url 'cuenta_delete' c.id %}" class="btn btn-sm btn-outline-danger">Eliminar</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3" class="text-center py-4">No hay cuentas registradas en el sistema.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
